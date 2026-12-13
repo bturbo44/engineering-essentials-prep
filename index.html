@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Essentials Final Prep</title>
+  <meta name="description" content="Interactive study site for the Engineering Essentials final exam: 72 practice questions with diagrams and explanations, dial caliper simulator, formula calculators, study guides, and flashcards." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <h1>Engineering Essentials Final Prep</h1>
+          <p>72 Practice Questions &bull; Visual Diagrams &bull; Step-by-Step Explanations &bull; Study Labs</p>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="shareBtn" type="button" title="Copy link to share with friends">Share Link</button>
+          <button class="icon-btn" id="themeBtn" type="button" title="Toggle dark mode">Dark Mode</button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Study sections">
+        <button class="nav-tab active" data-tab="dashboard" role="tab" aria-selected="true">Dashboard</button>
+        <button class="nav-tab" data-tab="quiz" role="tab" aria-selected="false">Practice Quiz</button>
+        <button class="nav-tab" data-tab="guide" role="tab" aria-selected="false">Study Guide &amp; Labs</button>
+        <button class="nav-tab" data-tab="flashcards" role="tab" aria-selected="false">Flashcards</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="card hero-card">
+        <div>
+          <h2>Ready for the Engineering Essentials Final?</h2>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-top: 4px;">
+            Covers all 9 exam units. Progress saves automatically in your browser so everyone can study at their own pace.
+          </p>
+          <div class="quick-actions">
+            <button class="btn btn-primary" id="quickSprintBtn" type="button">Quick 15-Q Mixed Sprint</button>
+            <button class="btn btn-secondary" id="fullExamBtn" type="button">Full Practice Final (72 Qs)</button>
+            <button class="btn btn-secondary" id="missedBtn" type="button">Review Missed (0)</button>
+            <button class="btn btn-danger btn-sm" id="resetProgressBtn" type="button">Reset Progress</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+
+      <div class="section-title">
+        <span>All 9 Exam Topics</span>
+        <span style="font-size: 0.82rem; color: var(--muted); font-weight: 600;">8 questions per topic</span>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <!-- PRACTICE QUIZ -->
+    <section id="view-quiz" class="view">
+      <div id="quizSetupCard" class="card">
+        <h2>Configure Practice Quiz</h2>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 4px;">
+          Pick Study Mode for instant explanations after each answer, or Exam Mode to simulate the real final.
+        </p>
+
+        <div class="quiz-setup-grid">
+          <div class="field">
+            <label for="quizTopicSelect">Topic</label>
+            <select id="quizTopicSelect"></select>
+          </div>
+          <div class="field">
+            <label for="quizCountSelect">Questions</label>
+            <select id="quizCountSelect">
+              <option value="8">8 Questions</option>
+              <option value="15" selected>15 Questions</option>
+              <option value="30">30 Questions</option>
+              <option value="999">All Available</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quizModeSelect">Mode</label>
+            <select id="quizModeSelect">
+              <option value="study" selected>Study Mode (Instant Explanations)</option>
+              <option value="exam">Exam Mode (Score &amp; Review at End)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quizShuffleSelect">Order</label>
+            <select id="quizShuffleSelect">
+              <option value="yes" selected>Shuffled</option>
+              <option value="no">In Topic Order</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="startQuizBtn" type="button">Start Quiz</button>
+      </div>
+
+      <div id="quizActiveCard" class="card" style="display: none;"></div>
+      <div id="quizSummaryCard" class="card" style="display: none;"></div>
+    </section>
+
+    <!-- STUDY GUIDE & INTERACTIVE LABS -->
+    <section id="view-guide" class="view">
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="section-title" style="margin-bottom: 6px;">
+          <span>Interactive Dial Caliper Simulator</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-secondary btn-sm" id="caliperRandomBtn" type="button">Random Challenge</button>
+            <button class="btn btn-primary btn-sm" id="caliperToggleAnsBtn" type="button">Hide Answer</button>
+          </div>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--muted);">
+          Drag the slider or click <strong>Random Challenge</strong> with the answer hidden to practice reading to 0.001".
+        </p>
+        <div class="diagram-box" id="caliperLabSvg" style="margin-bottom: 10px;"></div>
+        <div class="lab-controls">
+          <input type="range" id="caliperSlider" min="0" max="2500" value="1347" step="1" aria-label="Dial caliper reading in thousandths of an inch" />
+          <span class="pill accent" id="caliperValueLabel">1.347"</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="section-title" style="margin-bottom: 4px;">
+          <span>Quick Formula Checkers</span>
+          <button class="btn btn-secondary btn-sm" id="printGuideBtn" type="button">Print Formula Sheet</button>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-card">
+            <h4>Gear Ratio &amp; Output</h4>
+            <div class="calc-inputs">
+              <div><label for="calcNin">Driver Teeth (N_in)</label><input id="calcNin" type="number" value="12" min="1" /></div>
+              <div><label for="calcNout">Driven Teeth (N_out)</label><input id="calcNout" type="number" value="36" min="1" /></div>
+              <div><label for="calcRpm">Input RPM</label><input id="calcRpm" type="number" value="180" min="0" /></div>
+              <div><label for="calcTorque">Input Torque (N-m)</label><input id="calcTorque" type="number" value="2" min="0" step="0.1" /></div>
+            </div>
+            <div class="calc-out" id="gearCalcOut"></div>
+          </div>
+
+          <div class="calc-card">
+            <h4>Ohm's Law &amp; Power</h4>
+            <div class="calc-inputs">
+              <div><label for="calcV">Voltage V (Volts)</label><input id="calcV" type="number" value="9" min="0" step="0.1" /></div>
+              <div><label for="calcR1">R1 (Ohms)</label><input id="calcR1" type="number" value="100" min="0.1" step="1" /></div>
+              <div><label for="calcR2">R2 (Ohms, optional)</label><input id="calcR2" type="number" value="200" min="0" step="1" /></div>
+              <div>
+                <label for="calcWiring">Wiring</label>
+                <select id="calcWiring" style="width:100%;padding:7px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:700;">
+                  <option value="series">Series</option>
+                  <option value="parallel">Parallel</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-out" id="ohmCalcOut"></div>
+          </div>
+
+          <div class="calc-card">
+            <h4>IMA, AMA &amp; Efficiency</h4>
+            <div class="calc-inputs">
+              <div><label for="calcDe">Effort Dist (d_e)</label><input id="calcDe" type="number" value="12" min="0.1" step="0.1" /></div>
+              <div><label for="calcDr">Resist Dist (d_r)</label><input id="calcDr" type="number" value="3" min="0.1" step="0.1" /></div>
+              <div><label for="calcFr">Load Force (F_r)</label><input id="calcFr" type="number" value="320" min="0.1" step="1" /></div>
+              <div><label for="calcFe">Effort Force (F_e)</label><input id="calcFe" type="number" value="100" min="0.1" step="1" /></div>
+            </div>
+            <div class="calc-out" id="maCalcOut"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-nav" id="guideFilterBar"></div>
+      <div id="guideContent"></div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="view-flashcards" class="view">
+      <div class="card">
+        <div class="quiz-header">
+          <div>
+            <h2>Key Concepts &amp; Formula Flashcards</h2>
+            <p style="font-size: 0.86rem; color: var(--muted);">Click a card (or press Space) to flip.</p>
+          </div>
+          <div class="pill-row">
+            <select id="fcTopicSelect" style="padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink); font-weight: 700;"></select>
+            <button class="btn btn-secondary btn-sm" id="fcShuffleBtn" type="button">Shuffle</button>
+          </div>
+        </div>
+
+        <div class="flashcard-wrap">
+          <div class="flashcard" id="flashcardBox" tabindex="0" role="button" aria-label="Flip flashcard">
+            <div class="flashcard-side" id="fcSideLabel">QUESTION</div>
+            <div class="flashcard-text" id="fcText"></div>
+            <div class="flashcard-hint" id="fcHint">Click or press Space to reveal answer</div>
+          </div>
+
+          <div class="flashcard-controls">
+            <button class="btn btn-secondary" id="fcPrevBtn" type="button">&larr; Prev</button>
+            <div class="pill-row">
+              <span class="pill" id="fcCounter">1 / 36</span>
+              <button class="btn btn-secondary btn-sm" id="fcKnowBtn" type="button">Mark Known</button>
+            </div>
+            <button class="btn btn-primary" id="fcNextBtn" type="button">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="diagrams.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
